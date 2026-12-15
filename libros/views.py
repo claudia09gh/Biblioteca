@@ -1,3 +1,5 @@
 from django.shortcuts import render
 
-# Create your views here.
+def home(request):
+    # Muestra la pagina principal
+    return render(request, 'libros/home.html')
