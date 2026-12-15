@@ -1,0 +1,37 @@
+{% extends 'libros/base.html' %}
+
+{% block title %}Mis libros | Biblioteca{% endblock %}
+
+{% block content %}
+
+    <h2>Mis libros</h2>
+
+    <p>Estos son los libros de mi biblioteca:</p>
+
+    {% for libro in libros %}
+
+        <div style="
+            background-color: #fff5f7;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 1px solid #e8cbd5;
+        ">
+
+            <h3>
+                <a href="{% url 'libros:detalle_libro' libro.id %}">
+                    {{ libro.titulo }}
+                </a>
+            </h3>
+
+            <p>Autor: {{ libro.autor }}</p>
+
+        </div>
+
+    {% empty %}
+
+        <p>Todavía no hay libros en la biblioteca.</p>
+
+    {% endfor %}
+
+{% endblock %}

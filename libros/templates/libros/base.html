@@ -3,13 +3,75 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Biblioteca{% endblock %}</title>
+
+    <title>{% block title %}Mi biblioteca{% endblock %}</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Georgia, serif;
+            background-color: #fff5f7;
+            color: #59434b;
+        }
+
+        header {
+            background-color: #c77d96;
+            color: white;
+            padding: 30px 50px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        header p {
+            margin-bottom: 0;
+            font-size: 16px;
+        }
+
+        nav {
+            background-color: #a85d78;
+            padding: 15px 50px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 25px;
+            font-size: 17px;
+        }
+
+        nav a:hover {
+            color: #ffe3ec;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #e8cbd5;
+        }
+
+        h2 {
+            color: #b56580;
+        }
+    </style>
 </head>
+
 <body>
 
     <header>
         <h1>Mi biblioteca</h1>
+        <p>Un espacio para mis historias favoritas</p>
     </header>
+
+    <nav>
+        <a href="{% url 'libros:home' %}">Inicio</a>
+        <a href="{% url 'libros:lista_libros' %}">Mis libros</a>
+    </nav>
 
     <main>
         {% block content %}
