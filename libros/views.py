@@ -17,7 +17,6 @@ def lista_libros(request):
 def detalle_libro(request, libro_id):
     # Busca el libro por su id
     libro = get_object_or_404(Libro, id=libro_id)
-    print(libro.id, libro.titulo, libro.autor)
 
     # Envia el libro al template 
     return render(request, 'libros/detalle_libro.html', {'libro': libro})
